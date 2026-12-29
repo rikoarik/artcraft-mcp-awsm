@@ -19,6 +19,8 @@ assert.equal(result.status, 0, result.stderr);
 let config = JSON.parse(readFileSync(path.join(cwd, '.opencode/opencode.json'), 'utf8'));
 assert.deepEqual(config.mcp.servers.awsm.command, ['npx', '-y', 'my-awsm-mcp']);
 assert(existsSync(path.join(cwd, '.opencode/skills/awsm-design/SKILL.md')));
+assert(existsSync(path.join(cwd, '.opencode/skills/awsm-3d-production/SKILL.md')));
+assert(existsSync(path.join(cwd, '.opencode/skills/awsm-3d-production/references/technique-catalog.md')));
 assert(existsSync(path.join(cwd,'.opencode/skills/awsm-design/references/motion-direction.md')));
 assert(!existsSync(path.join(cwd, '.opencode/skills/awsm-assets/SKILL.md')),
   'Default installation should not include 21 overlapping specialist skills');
@@ -60,6 +62,7 @@ assert.equal(json('.agents/mcp_config.json').mcpServers.awsm.command, 'npx');
 assert.equal(json('.github/mcp.json').mcpServers.awsm.tools[0], '*');
 assert(readFileSync(path.join(multiCwd, '.codex/config.toml'), 'utf8').includes('[mcp_servers.awsm]'));
 assert(existsSync(path.join(multiCwd, '.agents/skills/awsm-taste-ui/SKILL.md')));
+assert(existsSync(path.join(multiCwd, '.agents/skills/awsm-3d-production/SKILL.md')));
 assert(existsSync(path.join(multiCwd, '.agents/skills/awsm-iconography/SKILL.md')));
 assert(existsSync(path.join(multiCwd, '.agents/skills/awsm-admin-dashboard/SKILL.md')));
 assert(existsSync(path.join(multiCwd, '.agents/skills/awsm-app-ui/SKILL.md')));
@@ -73,7 +76,7 @@ assert.match(direct3dSkill,/## Direct 3D: SolidCraft only/);
 assert.match(direct3dSkill,/Do not connect CADCraft/);
 assert.match(direct3dSkill,/do not.*website/i);
 const skillNames = readdirSync(path.join(root, 'skills'));
-assert.equal(skillNames.length, 24);
+assert.equal(skillNames.length, 25);
 for (const name of skillNames) {
   const text = readFileSync(path.join(root, 'skills', name, 'SKILL.md'), 'utf8');
   assert(text.startsWith('---\n') && text.includes(`\nname: ${name}\n`) && /\ndescription: .+\n/.test(text), `${name}: invalid frontmatter`);
