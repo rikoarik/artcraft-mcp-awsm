@@ -75,7 +75,7 @@ export async function designGuidance(input: {
       references = ["visual-decisions"];
       break;
     case "implementation":
-      if(geometry){references=outcome==="cad"?["cad-workflow"]:["modeling-direction","modeling-worked-example"];break;}
+      if(geometry){names=["awsm-3d-production"];references=outcome==="cad"?["cad-workflow"]:["modeling-direction","modeling-worked-example"];break;}
       if(canvas){names=["awsm-figcraft-handoff"];references=["canvas-workflow"];break;}
       names = native ? ["awsm-app-ui"] : [input.speed === "fast" ? "awsm-fast-design" : "awsm-auto-prototype"];
       if (intent === "adapt-template") names.push("awsm-template-adapter");
