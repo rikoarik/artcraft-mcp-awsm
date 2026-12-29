@@ -119,6 +119,12 @@ Belum punya model? Tambahkan: “Buat modelnya di SolidCraft dari referensi prod
 terlebih dahulu.” Preview 3D di FigCraft berupa **gambar 2D**; model editable tetap
 di SolidCraft. Ekspor OBJ/PNG perlu integrasi web dan pemeriksaan material/performa.
 
+## Produksi 3D universal
+
+AWSM menyertakan skill `awsm-3d-production` untuk workflow 3D lintas aplikasi dan renderer. Skill ini mencakup procedural instancing, geometry nodes/procedural modeling, PBR, UV dan texturing, gobo/light-cookie projection, volumetric lighting, global illumination, planar dan screen-space reflection, ray tracing, emissive bloom, tone mapping, LUT/color grading, simulation, cinematography, rendering dan quality control.
+
+Skill ini capability-first, bukan asumsi bahwa semua fitur tersedia di setiap aplikasi. Agent harus memeriksa versi aplikasi, renderer, plugin dan schema bridge yang benar-benar terhubung sebelum menjalankan teknik tertentu. Panduan spesialis MaterialCraft dan TextureCraft tetap digunakan bersama skill universal. Instalasi core menyertakan skill ini; `--all-skills` tetap memasang seluruh spesialis AWSM.
+
 ## Menggunakan dokumen yang terbuka
 
 Cukup minta hasilnya. AWSM menemukan Craft dan penghubungnya, memakai dokumen yang

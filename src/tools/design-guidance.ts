@@ -75,7 +75,7 @@ export async function designGuidance(input: {
       references = ["visual-decisions"];
       break;
     case "implementation":
-      if(geometry){references=outcome==="cad"?["cad-workflow"]:["modeling-direction","modeling-worked-example"];break;}
+      if(geometry){names=["awsm-3d-production"];references=outcome==="cad"?["cad-workflow"]:["modeling-direction","modeling-worked-example"];break;}
       if(canvas){names=["awsm-figcraft-handoff"];references=["canvas-workflow"];break;}
       names = native ? ["awsm-app-ui"] : [input.speed === "fast" ? "awsm-fast-design" : "awsm-auto-prototype"];
       if (intent === "adapt-template") names.push("awsm-template-adapter");
@@ -93,16 +93,17 @@ export async function designGuidance(input: {
       references = native ? ["platform-patterns", "mobile-worked-example"] : ["motion-direction", "motion-worked-example"];
       break;
     case "materials":
-      names=["awsm-materials"];
+      names=["awsm-3d-production","awsm-materials"];
       break;
     case "texturing":
-      names=["awsm-texturing"];
+      names=["awsm-3d-production","awsm-texturing"];
       break;
     case "modeling":
+      names = ["awsm-3d-production"];
       references = ["modeling-direction", "modeling-worked-example"];
       break;
     case "validation":
-      if(geometry){references=[outcome==="cad"?"cad-workflow":"modeling-direction","validation-matrix"];break;}
+      if(geometry){names=["awsm-3d-production"];references=[outcome==="cad"?"cad-workflow":"modeling-direction","validation-matrix"];break;}
       if(canvas){references=["canvas-workflow","validation-matrix"];break;}
       names = native ? ["awsm-app-ui"] : ["awsm-visual-qa", "awsm-prototype-qa", "awsm-responsive-audit"];
       references = ["validation-matrix"];

@@ -56,6 +56,7 @@ for(const outcome of ['material','texture']){
  const surface=designBrief({answers:{outcome,projectMode:'existing',target:'Open surface',style:'Metal',scope:'Edit finish',session:'visible'}});
  await collect({phase:outcome==='material'?'materials':'texturing',briefId:surface.briefId});
 }
+await collect({phase:'modeling',briefId:model.briefId});
 const dirs=await fs.readdir(new URL('../skills/',import.meta.url));
 assert.deepEqual([...loaded].sort(),dirs.sort());
 
@@ -73,14 +74,15 @@ for(const phase of ['implementation','validation']) {
  assert(canvas.guides.some(g=>g.file.includes('canvas-workflow')));
  assert(!canvas.guides.some(g=>g.file.includes('auto-prototype')||g.file.includes('visual-qa')));
  const geometry=await collect({phase,briefId:model.briefId});
- assert(!geometry.guides.some(g=>g.file.endsWith('/SKILL.md')));
+ assert.deepEqual(geometry.guides.filter(g=>g.file.endsWith('/SKILL.md')).map(g=>g.file),['awsm-3d-production/SKILL.md']);
  assert(geometry.guides.some(g=>g.file.includes('modeling-direction')));
+ assert(geometry.guides.some(g=>g.file==='awsm-3d-production/SKILL.md'));
 }
 const doc={pages:[{id:1,type:'PAGE',name:'Source',children:[{id:2,type:'FRAME',name:'Queue',width:1440,height:900,children:[]}]}]};
 const webFromFig=await designQuickstart({briefId:site.briefId,brief:'Implement this FigCraft queue as a website',document:doc});
 assert.equal(webFromFig.implementationIntent,'from-figcraft');
 assert(webFromFig.implementationGuide.guides.some(g=>g.file.includes('awsm-figcraft-to-web')));
-console.log('All 24 skills reachable; native/canvas/model/web handoff scope tests passed');
+console.log('All 25 skills reachable; native/canvas/model/web handoff scope tests passed');
 
 const combinedSurface=designBrief({answers:{outcome:'material',surfaceTools:['texturecraft'],projectMode:'existing',target:'Surface',style:'Coated metal',scope:'Material and texture'}});
 const textureStage=await designGuidance({phase:'texturing',briefId:combinedSurface.briefId});

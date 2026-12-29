@@ -22,7 +22,7 @@ export function syncSkills(sourceDir: string, targetDir: string, force = false, 
   const entries = fs.readdirSync(sourceDir, { withFileTypes: true });
   for (const entry of entries) {
     if (!entry.isDirectory() || !/^awsm-[a-z0-9-]+$/.test(entry.name)) continue;
-    if (mode === "core" && entry.name !== "awsm-design") continue;
+    if (mode === "core" && !["awsm-design", "awsm-3d-production"].includes(entry.name)) continue;
     const managedFiles=["SKILL.md"];
     const refs=path.join(sourceDir,entry.name,"references");
     if(fs.existsSync(refs)) {
