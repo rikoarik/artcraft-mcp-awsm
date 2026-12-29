@@ -56,6 +56,7 @@ for(const outcome of ['material','texture']){
  const surface=designBrief({answers:{outcome,projectMode:'existing',target:'Open surface',style:'Metal',scope:'Edit finish',session:'visible'}});
  await collect({phase:outcome==='material'?'materials':'texturing',briefId:surface.briefId});
 }
+await collect({phase:'modeling',briefId:model.briefId});
 const dirs=await fs.readdir(new URL('../skills/',import.meta.url));
 assert.deepEqual([...loaded].sort(),dirs.sort());
 
@@ -73,7 +74,7 @@ for(const phase of ['implementation','validation']) {
  assert(canvas.guides.some(g=>g.file.includes('canvas-workflow')));
  assert(!canvas.guides.some(g=>g.file.includes('auto-prototype')||g.file.includes('visual-qa')));
  const geometry=await collect({phase,briefId:model.briefId});
- assert(!geometry.guides.some(g=>g.file.endsWith('/SKILL.md')));
+ assert.deepEqual(geometry.guides.filter(g=>g.file.endsWith('/SKILL.md')).map(g=>g.file),['awsm-3d-production/SKILL.md']);
  assert(geometry.guides.some(g=>g.file.includes('modeling-direction')));
  assert(geometry.guides.some(g=>g.file==='awsm-3d-production/SKILL.md'));
 }
